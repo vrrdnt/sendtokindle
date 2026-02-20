@@ -1,0 +1,30 @@
+[project]
+name = "sendtokindle"
+version = "0.1.0"
+description = "Fix EPUBs for Kindle compatibility and send via email"
+requires-python = ">=3.12"
+dependencies = [
+    "typer>=0.12.0",
+    "rich>=13.7.0",
+    "lxml>=5.1.0",
+    "tomli-w>=1.0.0",
+    "pypdf[image]>=6.7.1",
+]
+
+[project.scripts]
+sendtokindle = "sendtokindle.cli:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.sdist]
+include = ["src/sendtokindle"]
+
+[tool.hatch.build.targets.wheel]
+sources = ["src"]
+
+[dependency-groups]
+dev = [
+    "pyinstaller>=6.19.0",
+]
